@@ -1,0 +1,35 @@
+# SheShineS sur Render — Blueprint (déploiement V1)
+# Dans le tableau de bord Render : New → Blueprint → choisir le dépôt
+# Diawara62504/SheShineS → Apply. Puis remplir les variables marquées sync: false.
+services:
+  - type: web
+    name: sheshines-api
+    env: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm run start
+    healthCheckPath: /api/sante
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: ADMIN_EMAIL
+        value: admin@sheshines.org
+      - key: ADMIN_PASSWORD
+        sync: false
+  - type: web
+    name: sheshines-site
+    env: static
+    plan: free
+    rootDir: client
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        value: https://sheshines-api.onrender.com/api
