@@ -1,0 +1,255 @@
+/* SheShineS — design system. Marque EXACTE : Blanc #FFFFFF, Vert profond #075B35,
+   Vert lumineux #8CCF20. Décision du 10 déc. 2026 (porteuse : trop de vert) :
+   fond BLANC partout ; le vert est réservé aux éléments clés (navbar, boutons,
+   footer). Le lime #8CCF20 n'est qu'un petit accent (étoile, S final, soulignés).
+   Les teintes claires ne sont que des opacités de ces couleurs.
+   Typographie : Playfair Display (choix de la porteuse) pour les titres, sans propre pour le corps.
+   Aucun violet/bleu, aucune photo de visage.
+   Animations : douces, féminines et chics — ressort léger, jamais brusque ;
+   fond blanc, vert réservé aux clés ; `prefers-reduced-motion` respecté. */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500&display=swap');
+:root {
+  --vert-profond: #075b35; --vert-foret: #075b35; --lime: #8ccf20; --lime-clair: rgba(140,207,32,.22);
+  --creme: #ffffff; --creme-fonce: #ffffff; --encre: #0b2e1e; --blanc: #ffffff;
+  --serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --rayon: 22px;
+  /* Animations douces — ressort léger, chic et discret, jamais brusque. */
+  --ease-douce: cubic-bezier(.22, 1.15, .36, 1);
+  --duree: .6s;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #ffffff; color: var(--encre); font-family: var(--sans); line-height: 1.65; }
+a { color: var(--vert-profond); }
+h1, h2, h3 { font-family: var(--serif); color: var(--vert-profond); line-height: 1.08; margin: 0 0 .5em; font-weight: 700; }
+h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); letter-spacing: -0.01em; }
+h1 .s-final { color: var(--lime); }
+h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); }
+h3 { font-size: 1.35rem; }
+p { margin: 0 0 1em; }
+.app { min-height: 100vh; display: flex; flex-direction: column; background: #ffffff; }
+.page { flex: 1; animation: entree .55s var(--ease-douce) both; background: #ffffff; }
+@keyframes entree { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+.surligne { background: linear-gradient(transparent 62%, var(--lime-clair) 62%); padding: 0 .08em; }
+.marque-nom .s-final { color: var(--lime); }
+.nav { position: sticky; top: 0; z-index: 20; background: var(--vert-profond); border-bottom: 3px solid var(--lime); }
+.nav-in { max-width: 1120px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.marque { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--serif); font-weight: 700; font-size: 1.35rem; color: #ffffff; }
+.marque img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; background: #ffffff; padding: 2px; border: 2px solid var(--lime); }
+.nav-liens { display: flex; gap: 4px; flex-wrap: wrap; margin-left: auto; }
+.nav-liens a { position: relative; text-decoration: none; color: #ffffff; padding: 8px 12px; border-radius: 999px; font-size: .95rem; transition: background .35s ease, transform .45s var(--ease-douce); }
+.nav-liens a::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 3px; height: 2px; border-radius: 2px; background: var(--lime); transform: scaleX(0); transform-origin: left center; transition: transform .45s var(--ease-douce); }
+.nav-liens a:hover { background: rgba(255,255,255,.16); color: #ffffff; }
+.nav-liens a:hover::after, .nav-liens a.actif::after, .nav-liens a.active::after { transform: scaleX(1); }
+.nav-liens a.actif, .nav-liens a.active { background: rgba(140,207,32,.22); color: #ffffff; }
+.btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 8px; background: var(--vert-profond); color: #fff; border: none; border-radius: 999px; padding: 13px 24px; font: 600 1rem var(--sans); cursor: pointer; text-decoration: none; transition: transform .45s var(--ease-douce), box-shadow .45s var(--ease-douce), background .3s ease; }
+.btn::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 42%, rgba(255,255,255,.32) 50%, transparent 58%); transform: translateX(-130%); transition: transform .7s ease; pointer-events: none; }
+.btn:hover::after { transform: translateX(130%); }
+.btn:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 10px 24px rgba(7,91,53,.28), 0 0 0 4px rgba(140,207,32,.3); }
+.btn:active { transform: translateY(0); }
+.btn.secondaire { background: #ffffff; color: var(--vert-profond); box-shadow: inset 0 0 0 2px var(--vert-profond); }
+.btn.lime { background: #ffffff; color: var(--vert-profond); box-shadow: inset 0 0 0 2px var(--lime); } /* lime = accent only, jamais de grand aplat */
+.btn:disabled { opacity: .6; cursor: wait; transform: none; }
+.hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 32px; align-items: center; padding: 64px 0 48px; }
+/* Hero : entrée en cascade, douce et gracieuse. */
+.hero > div:first-child > * { animation: apparition .7s var(--ease-douce) both; }
+.hero > div:first-child > :nth-child(1) { animation-delay: .05s; }
+.hero > div:first-child > :nth-child(2) { animation-delay: .16s; }
+.hero > div:first-child > :nth-child(3) { animation-delay: .28s; }
+.hero > div:first-child > :nth-child(4) { animation-delay: .42s; }
+.hero > div:first-child > :nth-child(5) { animation-delay: .54s; }
+.hero .kicker { text-transform: uppercase; letter-spacing: .14em; font-size: .8rem; font-weight: 700; color: var(--vert-foret); }
+.hero .kicker::before { content: "✦ "; color: var(--lime); display: inline-block; animation: scintillement 2.8s ease-in-out infinite; }
+.hero p.lead { font-size: 1.2rem; max-width: 34rem; }
+.medaille { position: relative; justify-self: center; width: min(340px, 80vw); aspect-ratio: 1; border-radius: 50%; background: #fff; border: 3px solid var(--lime); display: grid; place-items: center; box-shadow: 0 24px 60px rgba(7,91,53,.16); overflow: hidden; animation: apparition .8s var(--ease-douce) .2s both, respiration 6.5s ease-in-out 1.4s infinite; }
+.medaille::after { content: "✦"; position: absolute; top: 7%; right: 9%; font-size: 1.5rem; color: var(--lime); animation: flottement 4s ease-in-out infinite; pointer-events: none; }
+.medaille img { width: 92%; height: 92%; object-fit: cover; border-radius: 50%; }
+.bande { background: #ffffff; color: var(--encre); border: 2px solid var(--vert-profond); border-radius: var(--rayon); padding: 28px 32px; display: flex; gap: 24px; flex-wrap: wrap; justify-content: space-between; }
+.bande b { font-family: var(--serif); font-size: 2rem; display: block; color: var(--vert-profond); }
+.bande span { font-size: .9rem; color: var(--encre); }
+.section { padding: 48px 0; background: #ffffff; }
+.grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+.carte-valeur { border: 1.5px solid rgba(7,91,53,.16); border-radius: var(--rayon); padding: 22px; background: #fff; transition: transform .5s var(--ease-douce), box-shadow .5s var(--ease-douce), border-color .3s ease; }
+.carte-valeur:hover { transform: translateY(-5px); box-shadow: 0 18px 36px rgba(7,91,53,.12); border-color: rgba(7,91,53,.28); }
+.grille > .reveal { display: flex; }
+.grille > .reveal > * { flex: 1; }
+.carte-valeur h3 { margin-bottom: 6px; }
+.pastille { display: inline-block; background: var(--lime-clair); color: var(--vert-profond); border-radius: 999px; padding: 3px 12px; font-size: .8rem; font-weight: 700; }
+.ticket { display: grid; grid-template-columns: 86px 1fr auto; gap: 16px; align-items: center; background: #fff; border: 1px solid rgba(7,91,53,.14); border-left: 6px solid var(--lime); border-radius: 16px; padding: 18px; transition: transform .5s var(--ease-douce), box-shadow .5s var(--ease-douce), border-color .3s ease; }
+.ticket:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(7,91,53,.13); border-color: rgba(7,91,53,.28); }
+.ticket .jour { font-family: var(--serif); font-size: 2rem; color: var(--vert-profond); line-height: 1; text-align: center; }
+.ticket .jour small { display: block; font-family: var(--sans); font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; color: var(--vert-foret); }
+.ligne-support { display: flex; gap: 16px; align-items: baseline; padding: 18px 12px; border-bottom: 1px solid rgba(7,91,53,.14); border-radius: 12px; text-decoration: none; color: inherit; transition: transform .45s var(--ease-douce), background .3s ease; }
+.ligne-support:hover { transform: translateX(6px); background: rgba(7,91,53,.04); }
+.ligne-support:hover h3 { color: var(--vert-foret); }
+.ligne-support .num { font-family: var(--serif); font-size: 1.6rem; color: var(--lime); min-width: 2ch; }
+table.calendrier { width: 100%; border-collapse: collapse; font-size: .95rem; }
+table.calendrier th, table.calendrier td { text-align: left; padding: 12px 10px; border-bottom: 1px solid rgba(7,91,53,.14); vertical-align: top; }
+table.calendrier th { font-family: var(--serif); color: var(--vert-profond); }
+table.calendrier tbody tr { transition: background .3s ease; }
+table.calendrier tbody tr:hover { background: rgba(7,91,53,.04); }
+.form { background: #fff; border: 1px solid rgba(7,91,53,.16); border-radius: var(--rayon); padding: 28px; max-width: 640px; }
+.champ { margin-bottom: 16px; }
+.champ label { display: block; font-weight: 600; margin-bottom: 6px; }
+.champ input, .champ select, .champ textarea { width: 100%; border: 1.5px solid rgba(7,91,53,.2); border-radius: 12px; padding: 12px 14px; font: inherit; background: #fff; color: var(--encre); transition: border-color .3s ease, box-shadow .3s ease; }
+.champ input:focus, .champ select:focus, .champ textarea:focus { outline: 3px solid rgba(140,207,32,.45); border-color: var(--vert-profond); }
+.alerte { border-radius: 12px; padding: 12px 16px; margin-bottom: 16px; }
+.alerte.ok { background: rgba(140,207,32,.22); color: var(--vert-profond); }
+.alerte.erreur { background: #fbe3e3; color: #7a1f1f; }
+.alerte.info { background: #ffffff; border: 1.5px solid rgba(7,91,53,.25); color: var(--encre); }
+.fil { border-left: 3px solid var(--lime); margin-left: 10px; padding-left: 22px; }
+.question { margin-bottom: 22px; }
+.avatar { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--vert-profond); color: var(--lime); font-weight: 700; margin-right: 8px; }
+.reponse { background: #ffffff; border: 1px solid rgba(7,91,53,.16); border-radius: 0 14px 14px 14px; padding: 12px 16px; margin: 10px 0 0 42px; }
+.admin-badge { background: var(--vert-profond); color: #fff; border-radius: 999px; padding: 2px 10px; font-size: .75rem; }
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity var(--duree) var(--ease-douce), transform var(--duree) var(--ease-douce); will-change: opacity, transform; }
+.reveal.visible { opacity: 1; transform: none; }
+/* Animations douces — ressort léger, chic et discret. */
+@keyframes apparition { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes fondu-panneau { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes flottement { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-9px) rotate(8deg); } }
+@keyframes scintillement { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .55; transform: scale(.82); } }
+@keyframes respiration { 0%, 100% { box-shadow: 0 24px 60px rgba(7,91,53,.16); } 50% { box-shadow: 0 24px 70px rgba(7,91,53,.24), 0 0 0 10px rgba(140,207,32,.08); } }
+/* Onglets (L1 / L2 / L3) et panneaux — fondu en douceur, sans saut. */
+.onglets { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+.onglet { border: 1.5px solid rgba(7,91,53,.2); background: #fff; color: var(--vert-profond); border-radius: 999px; padding: 10px 18px; font: 600 .95rem var(--sans); cursor: pointer; transition: transform .45s var(--ease-douce), box-shadow .45s var(--ease-douce), background .3s ease, color .3s ease, border-color .3s ease; }
+.onglet:hover { border-color: var(--vert-profond); transform: translateY(-2px); }
+.onglet.actif { background: var(--vert-profond); color: #fff; border-color: var(--vert-profond); box-shadow: 0 8px 20px rgba(7,91,53,.22); }
+.panneau { animation: fondu-panneau .45s ease both; }
+/* Questions & réponses et alertes : apparition douce, sans saut. */
+.question { animation: apparition .55s var(--ease-douce) both; }
+.reponse { animation: apparition .5s var(--ease-douce) .08s both; }
+.alerte { animation: apparition .5s var(--ease-douce) both; }
+.footer { background: var(--vert-profond); color: #fff; padding: 36px 0; margin-top: 40px; }
+.footer a { color: var(--lime); }
+.footer .wrap { display: flex; gap: 24px; flex-wrap: wrap; justify-content: space-between; align-items: center; }
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; padding-top: 36px; }
+  .medaille { order: -1; width: 220px; }
+  .ticket { grid-template-columns: 64px 1fr; }
+  .ticket .btn { grid-column: 1 / -1; justify-self: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+  .hero > div:first-child > * { animation: none; }
+}
+
+/* Titre animé lettre par lettre + paillettes — décision du 10 déc. 2026.
+   Les lettres montent en vague, une par une, avec un léger scintillement ;
+   des paillettes délicates flottent dans le hero. CSS uniquement, léger,
+   élégant, jamais envahissant. Aucun rose. */
+.titre-lettres { display: inline-block; }
+.titre-lettres .lettre { display: inline-block; animation: lettre-vague .7s var(--ease-douce) both; }
+.titre-lettres .lettre.espace { width: .28em; }
+.titre-lettres .lettre.brille { color: var(--lime); animation: lettre-vague .7s var(--ease-douce) both, scintillement-doux 3.2s ease-in-out 1.2s infinite; }
+.titre-suite { display: inline-block; animation: apparition .7s var(--ease-douce) .75s both; }
+@keyframes lettre-vague { from { opacity: 0; transform: translateY(24px) rotate(5deg); } 55% { opacity: 1; transform: translateY(-4px) rotate(-1deg); } to { opacity: 1; transform: translateY(0) rotate(0deg); } }
+@keyframes scintillement-doux { 0%, 100% { text-shadow: 0 0 0 rgba(140,207,32,0); } 50% { text-shadow: 0 0 14px rgba(140,207,32,.65); } }
+.paillettes { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.paillette { position: absolute; color: var(--lime); opacity: .7; animation: paillette-flotte 5s ease-in-out infinite; }
+.paillette.v { color: var(--vert-profond); }
+@keyframes paillette-flotte { 0%, 100% { opacity: .15; transform: translateY(0) rotate(0deg) scale(.8); } 50% { opacity: .85; transform: translateY(-14px) rotate(24deg) scale(1.05); } }
+.nav-liens a.btn::after { display: none; }
+.nav .btn { background: var(--vert-profond); color: #fff; border: 2px solid var(--lime); box-shadow: 0 4px 14px rgba(0,0,0,.28); padding: 10px 22px; font-size: .95rem; }
+.nav .btn.secondaire { background: #ffffff; color: var(--vert-profond); border: 2px solid #ffffff; box-shadow: 0 4px 14px rgba(0,0,0,.18); }
+.nav-pseudo { color: #ffffff; font-weight: 700; padding: 8px 4px; white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) {
+  .paillettes { display: none; }
+  .titre-lettres .lettre, .titre-suite { animation: none; }
+}
+
+/* Paillettes & fleurs sur tout le site — décision du 10 déc. 2026.
+   Voile fixe, visible comme sur la maquette : étincelles dorées et vert
+   lime qui tombent et dérivent lentement, pétales-fleurs vertes et dorées
+   (jamais de rose). Rythme synchronisé : durées multiples de 6 s, délais
+   échelonnés. Transform/opacity uniquement, ~30 particules, jamais
+   cliquable (pointer-events: none). `prefers-reduced-motion` le masque. */
+.paillettes-site { position: fixed; inset: 0; z-index: 50; pointer-events: none; overflow: hidden; }
+.etincelle { position: absolute; opacity: 0; }
+.etincelle.flotte { animation: etincelle-flotte 6s ease-in-out infinite; }
+.etincelle.chute { animation: etincelle-chute 12s linear infinite; }
+.fleur-flotte { position: absolute; opacity: .55; animation: fleur-flotte 6s ease-in-out infinite; }
+.c-or { color: #d4a017; text-shadow: 0 0 10px rgba(212,160,23,.65); }
+.c-lime { color: var(--lime); text-shadow: 0 0 10px rgba(140,207,32,.65); }
+.c-vert { color: var(--vert-profond); text-shadow: 0 0 8px rgba(7,91,53,.35); }
+@keyframes etincelle-flotte { 0%, 100% { opacity: .2; transform: translateY(0) rotate(0deg) scale(.8); } 50% { opacity: .95; transform: translateY(-18px) rotate(30deg) scale(1.1); } }
+@keyframes etincelle-chute { 0% { opacity: 0; transform: translateY(-6vh) rotate(0deg); } 12% { opacity: .95; } 88% { opacity: .9; } 100% { opacity: 0; transform: translateY(108vh) rotate(200deg); } }
+@keyframes fleur-flotte { 0%, 100% { opacity: .35; transform: translateY(0) rotate(-6deg) scale(1); } 50% { opacity: .8; transform: translateY(-16px) rotate(10deg) scale(1.08); } }
+.rafale { position: absolute; pointer-events: none; }
+.eclat { position: absolute; font-size: .9rem; animation: eclat .85s ease-out both; }
+@keyframes eclat { from { opacity: 1; transform: translate(0, 0) scale(1); } to { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.4); } }
+/* Paillettes du hero renforcées : plus grandes et plus lumineuses. */
+.paillette { text-shadow: 0 0 12px rgba(140,207,32,.6); }
+@keyframes paillette-flotte { 0%, 100% { opacity: .35; transform: translateY(0) rotate(0deg) scale(.85); } 50% { opacity: .95; transform: translateY(-14px) rotate(24deg) scale(1.05); } }
+@media (prefers-reduced-motion: reduce) {
+  .paillettes-site { display: none; }
+}
+
+/* ===== V1 — formulaires « peps » (juste un peu), Salon, notifications, mobile ===== */
+/* Formulaires : bandeau dégradé doux, carte en verre, icônes par champ,
+   focus lumineux. Fond blanc, vert profond, lime en accent — inchangés. */
+.form-hero { background: linear-gradient(135deg, rgba(140,207,32,.20), rgba(255,255,255,0) 55%, rgba(212,160,23,.12)); border: 1.5px solid rgba(7,91,53,.14); border-radius: var(--rayon); padding: 28px 28px 20px; margin-bottom: 24px; }
+.form-hero h1 { margin-bottom: .3em; }
+.form-hero .lead { margin-bottom: .4em; }
+.form-hero-fleurs { color: var(--lime); letter-spacing: .35em; font-size: 1.15rem; margin: 0; animation: scintillement 3.4s ease-in-out infinite; }
+.form-pep { background: rgba(255,255,255,.86); backdrop-filter: blur(8px); box-shadow: 0 18px 44px rgba(7,91,53,.12), 0 0 0 1px rgba(140,207,32,.18); }
+.champ-icone { color: var(--lime); font-size: .95em; margin-right: 4px; }
+.form-pep .champ input:focus, .form-pep .champ select:focus, .form-pep .champ textarea:focus { box-shadow: 0 0 0 4px rgba(140,207,32,.35), 0 6px 18px rgba(7,91,53,.10); transform: translateY(-1px); }
+
+/* Cloche de notification (navbar) + badge « Nouveau ». */
+.cloche { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; color: #ffffff; background: rgba(255,255,255,.14); border: 1.5px solid rgba(140,207,32,.55); text-decoration: none; flex: none; transition: background .3s ease, transform .45s var(--ease-douce); }
+.cloche:hover { background: rgba(255,255,255,.26); transform: translateY(-1px); }
+.cloche-compte { position: absolute; top: -6px; right: -6px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: var(--lime); color: var(--vert-profond); font-size: .72rem; font-weight: 800; display: grid; place-items: center; border: 2px solid var(--vert-profond); }
+.pastille-nouveau { display: inline-block; background: var(--lime); color: var(--vert-profond); border-radius: 999px; padding: 3px 12px; font-size: .8rem; font-weight: 800; animation: scintillement 2.6s ease-in-out infinite; }
+.nav-liens a .pastille-nouveau { margin-left: 6px; padding: 1px 8px; font-size: .72rem; animation: none; }
+
+/* Salon du club — messages, les miens à droite en vert. */
+.salon { background: #fff; border: 1px solid rgba(7,91,53,.16); border-radius: var(--rayon); padding: 20px; }
+.salon-messages { display: flex; flex-direction: column; gap: 12px; max-height: 56vh; overflow-y: auto; padding: 6px 4px 12px; }
+.salon-msg { max-width: 78%; align-self: flex-start; background: rgba(7,91,53,.06); border: 1px solid rgba(7,91,53,.14); border-radius: 16px 16px 16px 4px; padding: 10px 14px; animation: apparition .45s var(--ease-douce) both; }
+.salon-msg.mien { align-self: flex-end; background: var(--vert-profond); color: #fff; border-radius: 16px 16px 4px 16px; }
+.salon-auteur { display: block; font-size: .8rem; color: var(--vert-profond); margin-bottom: 2px; }
+.salon-texte { margin: 0; overflow-wrap: anywhere; }
+.salon-heure { display: block; font-size: .72rem; opacity: .65; text-align: right; margin-top: 4px; }
+.salon-envoi { display: flex; gap: 10px; margin-top: 8px; }
+.salon-envoi input { flex: 1; border: 1.5px solid rgba(7,91,53,.2); border-radius: 999px; padding: 12px 16px; font: inherit; background: #fff; color: var(--encre); }
+.salon-envoi input:focus { outline: 3px solid rgba(140,207,32,.45); border-color: var(--vert-profond); }
+.salon-compte { font-size: .78rem; opacity: .7; text-align: right; margin: 6px 2px 0; }
+
+/* Menu mobile de la navbar : bouton « ☰ Menu » sous 760 px. */
+.nav-burger { display: none; }
+@media (max-width: 760px) {
+  .nav-in { flex-wrap: wrap; }
+  .nav-burger { display: inline-flex; margin-left: auto; align-items: center; gap: 6px; background: rgba(255,255,255,.14); color: #fff; border: 1.5px solid rgba(140,207,32,.55); border-radius: 999px; padding: 9px 16px; font: 600 .95rem var(--sans); cursor: pointer; }
+  .nav-liens { display: none; flex-basis: 100%; flex-direction: column; gap: 2px; margin-left: 0; padding-bottom: 8px; }
+  .nav-liens.ouvert { display: flex; animation: fondu-panneau .4s ease both; }
+  .nav-liens a, .nav-liens .btn { width: 100%; justify-content: center; }
+  .nav-pseudo { text-align: center; }
+  .cloche { margin-left: auto; }
+}
+
+/* Responsivité — aucun débordement horizontal, jamais. */
+html, body { overflow-x: hidden; }
+img { max-width: 100%; }
+@media (max-width: 760px) {
+  .wrap { padding: 0 16px; }
+  .section { padding: 32px 0; }
+  .form, .form-pep { padding: 20px 16px; max-width: 100%; }
+  .form .btn { width: 100%; justify-content: center; }
+  .form-hero { padding: 20px 18px 16px; }
+  .ticket { grid-template-columns: 56px 1fr; gap: 12px; padding: 14px; }
+  .ticket .jour { font-size: 1.5rem; }
+  table.calendrier { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .salon { padding: 14px; }
+  .salon-msg { max-width: 92%; }
+  .salon-envoi { flex-direction: column; }
+  .salon-envoi .btn { width: 100%; justify-content: center; }
+  .bande { padding: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .form-hero-fleurs, .pastille-nouveau { animation: none; }
+}
