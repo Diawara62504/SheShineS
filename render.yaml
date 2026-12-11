@@ -31,4 +31,4 @@ services:
     staticPublishPath: dist
     envVars:
       - key: VITE_API_URL
-        value: https://sheshines-api.onrender.com/api
+        value: https://sheshines-api-3qhc.onrender.com/api
